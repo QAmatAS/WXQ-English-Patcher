@@ -2,6 +2,8 @@
 
 Read this before installing the English patch.
 
+**Patch developer:** QAmatAS — [GitHub](https://github.com/QAmatAS) · [Instagram](https://instagram.com/q.atha) · [Donate / Saweria](https://saweria.co/HoneyOTU)
+
 ## Unofficial fan project
 
 `wxq-patcher` / `WXQ-English-Patcher.exe` is an unofficial, fan-made translation

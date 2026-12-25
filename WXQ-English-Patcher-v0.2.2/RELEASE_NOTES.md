@@ -1,8 +1,10 @@
-# Release Notes — wxq-patcher v0.2.1
+# Release Notes — wxq-patcher v0.2.2
 
 Date: 2026-12-25
 Target: PC client of *王者万象棋* / *Honor of Kings: Ace* 2.2.0.1 (rev 885331)
 Platform: Windows x64 only
+
+Patch developed by **QAmatAS** — [GitHub](https://github.com/QAmatAS) · [Instagram](https://instagram.com/q.atha) · [Donate / Saweria](https://saweria.co/HoneyOTU)
 
 > **Status: private/local-use release candidate.** Read `DISCLAIMER.md` first —
 > it covers anti-cheat/ToS risk, backup/restore instructions, known limitations
@@ -12,8 +14,28 @@ Platform: Windows x64 only
 
 | Artifact | Size | SHA-256 |
 |---|---|---|
-| `WXQ-English-Patcher.exe` (onefile GUI + CLI) | 36,175,115 bytes | `7788ebcad74b9f813a1c11a1ac3b8f335a5eaae7f4584767671997d679bc3349` |
+| `WXQ-English-Patcher.exe` (onefile GUI + CLI) | 36,198,927 bytes | `b61582a6da386b1a735d50899af0e81878fd03fdfe2dbbeabcd8edb45029cc3c` |
 | `catalog/catalog.json.gz` (bundled in EXE) | 4,277,876 bytes gz | `7c7669d604737f274549eadddf481f0fc352fade014f005e656caf3294ee4a3c` |
+| `release/WXQ-English-Patcher-v0.2.2.zip` | share bundle (EXE + docs + checksums) | see `SHA256SUMS.txt` / final report |
+
+## Changes in v0.2.2 — developer credits UI
+
+- Rearranged the GUI header into a two-column layout: title/subtitle on the left,
+  **"PATCH DEVELOPER — QAmatAS"** (clickable GitHub link) on the right.
+- Added a **"Developer links & support"** bar at the bottom with clickable links:
+  - GitHub: `github.com/QAmatAS`
+  - Instagram: `@q.atha  ·  instagram.com/q.atha`
+  - Donate / support: `saweria.co/HoneyOTU`
+- Window title now reads `WXQ English Patcher v0.2.2 — by QAmatAS`; log footer
+  says `developed by QAmatAS`; `--help` lists the same developer links.
+- Fixed `--help` crashing on non-UTF-8 Windows console code pages (help text is
+  now ASCII-safe).
+- Tests: 28/28 pass (new `tests/test_gui.py` verifies credits, link bindings,
+  title and action buttons; synthetic fixture tests no longer fail when the real
+  game is running).
+- No installer/catalog behavior changes in this release — game patch engine and
+  catalog (`7c7669d6…e4a3c`) are unchanged from v0.2.1. Existing v0.2.1 installs
+  remain valid; replace the EXE to get the credited UI.
 
 ## Changes in v0.2.1 — launcher-compatible in-place patch (reference workflow)
 
@@ -174,7 +196,7 @@ Platform: Windows x64 only
 
 ## Validation summary
 
-- 26 automated tests pass (`python -m unittest discover -s tests`, ~49 s):
+- 28 automated tests pass (`python -m unittest discover -s tests`, ~38 s), including GUI credit tests:
   catalog bundle + zero-CJK catalog output check, source rewrites, protobuf
   round-trip, translation rules (incl. placeholder display-text and
   placeholder-name translation), translate-table, graphics payload validation,
@@ -187,9 +209,10 @@ Platform: Windows x64 only
   matched, 0 uncovered CJK distinct sources, `ui.zh_cn.lang` 0 remaining.
 - Patched-output card check: 0 CJK records in all 804,807 records (118 distinct
   card strings in the live card tables all translated).
-- Packaged EXE checks for v0.2.1: `--version` → `wxq-patcher 0.2.1`;
-  `--verify-bundle` 8/8 PASS (catalog SHA-256 `7c7669d6…e4a3c`);
-  `--self-test --game-dir D:\app\reg\WXQ` PASS. v0.2.1 EXE was run on temp
+- Packaged EXE checks for v0.2.2: `--version` → `wxq-patcher 0.2.2`;
+  `--help` shows developer credits; `--verify-bundle` 8/8 PASS (catalog SHA-256
+  `7c7669d6…e4a3c`); `--self-test --game-dir D:\app\reg\WXQ` PASS; GUI launches
+  with the credited header/footer. v0.2.1 EXE was run on temp
   copies: full pristine game package set → all four packages in-place with
   unchanged sizes, `0.db`/`LocalFileList.json` untouched, 0 CJK / 804,807,
   restore byte-identical; reference-patched package-1 copy → in-place, metadata

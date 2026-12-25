@@ -1,5 +1,10 @@
-WXQ English Patcher v0.2.1 - quick start
+WXQ English Patcher v0.2.2 - quick start
 ================================================
+
+Patch developer: QAmatAS
+- GitHub:    https://github.com/QAmatAS
+- Instagram: https://instagram.com/q.atha
+- Donate:    https://saweria.co/HoneyOTU
 
 Requirements
 - Windows x64.
