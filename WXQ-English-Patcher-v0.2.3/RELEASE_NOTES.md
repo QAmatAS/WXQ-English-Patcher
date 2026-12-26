@@ -1,7 +1,7 @@
-# Release Notes — wxq-patcher v0.2.2
+# Release Notes — wxq-patcher v0.2.3
 
-Date: 2026-12-25
-Target: PC client of *王者万象棋* / *Honor of Kings: Ace* 2.2.0.1 (rev 885331)
+Date: 2026-12-26
+Target: PC client of *王者万象棋* / *Honor of Kings: Ace* **2.2.1.2** (rev 889920; also works on 2.2.0.1 rev 885331)
 Platform: Windows x64 only
 
 Patch developed by **QAmatAS** — [GitHub](https://github.com/QAmatAS) · [Instagram](https://instagram.com/q.atha) · [Donate / Saweria](https://saweria.co/HoneyOTU)
@@ -14,9 +14,37 @@ Patch developed by **QAmatAS** — [GitHub](https://github.com/QAmatAS) · [Inst
 
 | Artifact | Size | SHA-256 |
 |---|---|---|
-| `WXQ-English-Patcher.exe` (onefile GUI + CLI) | 36,198,927 bytes | `b61582a6da386b1a735d50899af0e81878fd03fdfe2dbbeabcd8edb45029cc3c` |
-| `catalog/catalog.json.gz` (bundled in EXE) | 4,277,876 bytes gz | `7c7669d604737f274549eadddf481f0fc352fade014f005e656caf3294ee4a3c` |
-| `release/WXQ-English-Patcher-v0.2.2.zip` | share bundle (EXE + docs + checksums) | see `SHA256SUMS.txt` / final report |
+| `WXQ-English-Patcher.exe` (onefile GUI + CLI) | 36,204,840 bytes | `eee83421858b02391c9b6f8f524339717d6cbebd752c8a49724c1094be50124a` |
+| `catalog/catalog.json.gz` (bundled in EXE) | 4,283,323 bytes gz | `5de6f17f484782f68974a56d84fa4a21d7a214de4474a6230fa44e753dc09955` |
+| `release/WXQ-English-Patcher-v0.2.3.zip` | share bundle (EXE + docs + checksums) | see `SHA256SUMS.txt` / final report |
+
+## Changes in v0.2.3 — catalog update for game 2.2.1.2 (rev 889920)
+
+- Re-ran the weekly-update workflow on the Dec 26 game update:
+  - Inventory against the reference baseline: **377 distinct uncovered strings**
+    (old 372 + **5 new**: two *Maple Leaf Dance* 35%/65% retention descriptions,
+    two *Win 2 battles → 6 Energy* tooltips, and the *Ying Lu's Victory Incentive*
+    6-Energy tooltip). All 377 translated/validated in
+    `catalog_build/phase2_zh_en.json` (0 failures); added one consistency override
+    for the existing *Victory Incentive +10 Energy* tooltip (was "Yingzheng").
+  - `build_catalog.py`: unique **52,026** (+5), table_hashes 706, english_updates
+    29,750, graphics **208** (+55 baseline payloads now matching official
+    textures in package `1050016095`; 0 capacity-skipped), source_rewrites 10.
+  - Catalog SHA-256 `5de6f17f…09955`, 4,283,323 bytes gz.
+- Coverage validation on official 2.2.1.2 (pristine shadow):
+  566,242 / 566,242 CJK records matched, **0 uncovered**; 208/208 graphics
+  applicable.
+- **Packaged EXE end-to-end on a full temp copy of official 2.2.1.2**
+  (packages 0, 1, 15, 20, 21, 1050016095): package 1 `inplace_slot_fit` 535/535,
+  package 15 151/151, package 20 1/1, package 21 1/1, package 1050016095 55/55;
+  graphics 208/208 applied; **0 CJK / 804,807 records**; all tracked file sizes
+  unchanged; `0.db` and `LocalFileList.json` byte-identical; restore
+  byte-identical for all packages.
+- Tests: 28/28 pass.
+- No UI/engine changes in this release beyond the v0.2.2 credits UI and updated
+  expected catalog hash/counts. Existing v0.2.1/v0.2.2 installs remain valid;
+  run the new EXE → **Install English** to re-patch the 2.2.1.2 update in place
+  (no restore needed).
 
 ## Changes in v0.2.2 — developer credits UI
 
@@ -209,10 +237,10 @@ Patch developed by **QAmatAS** — [GitHub](https://github.com/QAmatAS) · [Inst
   matched, 0 uncovered CJK distinct sources, `ui.zh_cn.lang` 0 remaining.
 - Patched-output card check: 0 CJK records in all 804,807 records (118 distinct
   card strings in the live card tables all translated).
-- Packaged EXE checks for v0.2.2: `--version` → `wxq-patcher 0.2.2`;
+- Packaged EXE checks for v0.2.3: `--version` → `wxq-patcher 0.2.3`;
   `--help` shows developer credits; `--verify-bundle` 8/8 PASS (catalog SHA-256
-  `7c7669d6…e4a3c`); `--self-test --game-dir D:\app\reg\WXQ` PASS; GUI launches
-  with the credited header/footer. v0.2.1 EXE was run on temp
+  `5de6f17f…09955`, 208/208 graphics payloads); GUI launches with the credited
+  header/footer; official 2.2.1.2 temp-copy E2E passed (above). v0.2.1 EXE was run on temp
   copies: full pristine game package set → all four packages in-place with
   unchanged sizes, `0.db`/`LocalFileList.json` untouched, 0 CJK / 804,807,
   restore byte-identical; reference-patched package-1 copy → in-place, metadata

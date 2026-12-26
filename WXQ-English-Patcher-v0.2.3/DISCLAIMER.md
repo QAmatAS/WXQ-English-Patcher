@@ -30,8 +30,8 @@ translation data; it does not distribute game packages.
 
 - Translates text in `.lang` tables (English strings from `catalog.json.gz`;
   untranslated/unknown Chinese is left untouched).
-- Applies verified English graphics payloads in place (all 153/153, using
-  reference-style slot donation).
+- Applies verified English graphics payloads in place (all 208/208 applicable
+  payloads, using reference-style slot donation).
 - Rewrites translated tables in place inside existing package slots (reference
   patcher workflow: same-size slot fit, preceding/global slot donation, position
   index updates). Package file names and sizes stay unchanged, so `0.db` and
@@ -87,14 +87,14 @@ pristine game, restore with the reference patcher first.
 
 ## Known limitations
 
-- The real `D:\app\reg\WXQ` installation was left untouched during the v0.2.1
-  release work (the launcher had already repaired the earlier v0.2.0 install back
-  to pristine). The v0.2.1 EXE was verified end-to-end on a full temp copy of the
-  pristine packages (0,1,15,20,21): all packages staged in-place with unchanged
-  sizes, `0.db`/`LocalFileList.json` untouched, 0 CJK records / 804,807,
-  restore byte-identical. A launch-and-play check on the real client (lobby,
-  cards, shop, events, tooltips, graphics, `QtsVFS.log`) still needs to be done
-  by the user.
+- The real `D:\app\reg\WXQ` installation was left untouched during the v0.2.3
+  release work (the user had installed v0.2.1 earlier). The v0.2.3 EXE was
+  verified end-to-end on a full temp copy of the official 2.2.1.2 packages
+  (0,1,15,20,21,1050016095): all packages staged in-place with unchanged sizes,
+  `0.db`/`LocalFileList.json` untouched, 0 CJK records / 804,807, 208 graphics
+  applied, restore byte-identical. A launch-and-play check on the real client
+  (lobby, cards, shop, events, tooltips, graphics, `QtsVFS.log`) still needs to
+  be done by the user.
 - If our patch is still fully installed and unchanged, running **Install English**
   again reports `already installed` (fast path); a future catalog-only upgrade may
   need a restore first. Weekly game updates change files and are re-patched
@@ -109,8 +109,9 @@ pristine game, restore with the reference patcher first.
 ## Catalog provenance gate
 
 The translation catalog in this build is bootstrapped from the reference
-*Honor of Kings Ace English Patcher 1.4.19* catalog, plus 372 new translations
-added in Phase 2 and placeholder/display-text fixes in Phase 5 (v0.1.1–v0.1.2).
+*Honor of Kings Ace English Patcher 1.4.19* catalog, plus 377 curated translations
+(372 from Phase 2 + 5 for game 2.2.1.2 in v0.2.3) and placeholder/display-text
+fixes in Phase 5 (v0.1.1–v0.2.3).
 **Before any public release**, one of the following is required
 (see `reports/CATALOG_PROVENANCE_DECISION.md`):
 
