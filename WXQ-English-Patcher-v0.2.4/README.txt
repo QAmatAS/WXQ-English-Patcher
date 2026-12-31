@@ -1,4 +1,4 @@
-WXQ English Patcher v0.2.3 - quick start
+WXQ English Patcher v0.2.4 - quick start
 ================================================
 
 Patch developer: QAmatAS

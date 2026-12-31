@@ -1,7 +1,7 @@
-# Release Notes — wxq-patcher v0.2.3
+# Release Notes — wxq-patcher v0.2.4
 
-Date: 2026-12-26
-Target: PC client of *王者万象棋* / *Honor of Kings: Ace* **2.2.1.2** (rev 889920; also works on 2.2.0.1 rev 885331)
+Date: 2026-12-31
+Target: PC client of *王者万象棋* / *Honor of Kings: Ace* **2.3.0.1** (rev 895582; also works on 2.2.1.2 rev 889920)
 Platform: Windows x64 only
 
 Patch developed by **QAmatAS** — [GitHub](https://github.com/QAmatAS) · [Instagram](https://instagram.com/q.atha) · [Donate / Saweria](https://saweria.co/HoneyOTU)
@@ -14,9 +14,40 @@ Patch developed by **QAmatAS** — [GitHub](https://github.com/QAmatAS) · [Inst
 
 | Artifact | Size | SHA-256 |
 |---|---|---|
-| `WXQ-English-Patcher.exe` (onefile GUI + CLI) | 36,204,840 bytes | `eee83421858b02391c9b6f8f524339717d6cbebd752c8a49724c1094be50124a` |
-| `catalog/catalog.json.gz` (bundled in EXE) | 4,283,323 bytes gz | `5de6f17f484782f68974a56d84fa4a21d7a214de4474a6230fa44e753dc09955` |
-| `release/WXQ-English-Patcher-v0.2.3.zip` | share bundle (EXE + docs + checksums) | see `SHA256SUMS.txt` / final report |
+| `WXQ-English-Patcher.exe` (onefile GUI + CLI) | 36,233,482 bytes | `f7cf4f651c6880c8ef1e8025c973d34dbc0b45dc40fd9af933b2c804c2b24a73` |
+| `catalog/catalog.json.gz` (bundled in EXE) | 4,312,201 bytes gz | `a386023a753f6b8283982998ae6843d1d9a113be36c83bc7a5ec0893fbfd0b8f` |
+| `release/WXQ-English-Patcher-v0.2.4.zip` | share bundle (EXE + docs + checksums) | see `SHA256SUMS.txt` / final report |
+
+## Changes in v0.2.4 — catalog update for game 2.3.0.1 (rev 895582)
+
+- Re-ran the weekly-update workflow on the Dec 31 game update (2.2.1.2 →
+  **2.3.0.1**, rev 895582; 379 packages, 805,958 records, 567,383 CJK):
+  - Inventory against the reference baseline: **770 distinct uncovered strings**
+    (367 retained + **403 new**, with 10 old strings removed). New content includes
+    the *Zanmeng Loopy* (Loopy) crossover event/UI text, new cards/hero/talent
+    descriptions, story entries and updated UI strings. All 770 translated and
+    validated in `catalog_build/phase2_zh_en.json` (0 failures).
+  - `build_catalog.py`: unique **52,419** (+393 net), table_hashes **708** (+2 new
+    tables `90250C20C9810072` / `D43F839F717F836D`, both in package 1),
+    english_updates 29,750, graphics **208**, source_rewrites 10.
+  - Catalog SHA-256 `a386023a…fd0b8f`, 4,312,201 bytes gz / 17,165,833 bytes JSON.
+- Coverage validation on official 2.3.0.1 (pristine shadow):
+  567,383 / 567,383 CJK records matched, **0 uncovered**; 208/208 graphics
+  applicable.
+- **Packaged EXE end-to-end on a full temp copy of official 2.3.0.1**
+  (packages 0, 1, 15, 20, 21, 1050016095): package 1 `inplace_slot_fit`
+  **537/537**, package 15 151/151, package 20 1/1, package 21 1/1, package
+  1050016095 55/55; graphics 208/208 applied; **0 CJK / 805,958 records**; all
+  tracked file sizes unchanged; `0.db` and `LocalFileList.json` byte-identical;
+  restore byte-identical for all packages.
+- **Applied to the live game** (`D:\app\reg\WXQ`, status `update_detected` →
+  `installed`): package 1 `inplace_slot_fit` 537/537, packages 15/20/21 patched
+  in place, package 1050016095 carried forward (55 graphics already patched);
+  live package 1 verified **0 CJK / 805,958 records**; old receipt superseded.
+- Tests: 28/28 pass.
+- No UI/engine changes in this release beyond updated expected catalog hash/counts
+  and version. Existing v0.2.3 installs remain valid; run the new EXE →
+  **Install English** to re-patch the 2.3.0.1 update in place (no restore needed).
 
 ## Changes in v0.2.3 — catalog update for game 2.2.1.2 (rev 889920)
 
@@ -237,15 +268,14 @@ Patch developed by **QAmatAS** — [GitHub](https://github.com/QAmatAS) · [Inst
   matched, 0 uncovered CJK distinct sources, `ui.zh_cn.lang` 0 remaining.
 - Patched-output card check: 0 CJK records in all 804,807 records (118 distinct
   card strings in the live card tables all translated).
-- Packaged EXE checks for v0.2.3: `--version` → `wxq-patcher 0.2.3`;
+- Packaged EXE checks for v0.2.4: `--version` → `wxq-patcher 0.2.4`;
   `--help` shows developer credits; `--verify-bundle` 8/8 PASS (catalog SHA-256
-  `5de6f17f…09955`, 208/208 graphics payloads); GUI launches with the credited
-  header/footer; official 2.2.1.2 temp-copy E2E passed (above). v0.2.1 EXE was run on temp
-  copies: full pristine game package set → all four packages in-place with
-  unchanged sizes, `0.db`/`LocalFileList.json` untouched, 0 CJK / 804,807,
-  restore byte-identical; reference-patched package-1 copy → in-place, metadata
-  untouched, restore byte-identical. `--install` on the real `D:\app\reg\WXQ`
-  was **not** run during this release work.
+  `a386023a…fd0b8f`, 52,419 unique / 708 tables / 208 graphics, 208/208 graphics
+  payloads); official 2.3.0.1 temp-copy E2E passed (above); v0.2.4 EXE applied
+  to the live 2.3.0.1 game (`installed=true`, live package 1 0 CJK / 805,958).
+  Earlier v0.2.1/v0.2.3 temp-copy checks still apply: full pristine package set
+  in-place with unchanged sizes, `0.db`/`LocalFileList.json` untouched, restore
+  byte-identical.
 - Earlier v0.2.0 checks still apply to the re-patch/update engine: simulated
   weekly update → re-patch without restore → 0 CJK, restore byte-identical to
   the clean updated baseline.

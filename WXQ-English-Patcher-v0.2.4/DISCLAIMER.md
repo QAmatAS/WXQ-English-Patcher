@@ -87,14 +87,15 @@ pristine game, restore with the reference patcher first.
 
 ## Known limitations
 
-- The real `D:\app\reg\WXQ` installation was left untouched during the v0.2.3
-  release work (the user had installed v0.2.1 earlier). The v0.2.3 EXE was
-  verified end-to-end on a full temp copy of the official 2.2.1.2 packages
-  (0,1,15,20,21,1050016095): all packages staged in-place with unchanged sizes,
-  `0.db`/`LocalFileList.json` untouched, 0 CJK records / 804,807, 208 graphics
-  applied, restore byte-identical. A launch-and-play check on the real client
-  (lobby, cards, shop, events, tooltips, graphics, `QtsVFS.log`) still needs to
-  be done by the user.
+- The v0.2.4 EXE was verified end-to-end on a full temp copy of the official
+  2.3.0.1 packages (0,1,15,20,21,1050016095): all packages staged in-place with
+  unchanged sizes, `0.db`/`LocalFileList.json` untouched, 0 CJK records /
+  805,958, 208 graphics applied, restore byte-identical. It was then applied to
+  the real `D:\app\reg\WXQ` install (`update_detected` → `installed`); live
+  package 1 verified 0 CJK / 805,958 records, and package 1050016095 was carried
+  forward from the previous patch. A launch-and-play check on the real client
+  (lobby, cards, shop, events, tooltips, graphics, `QtsVFS.log`) after this
+  update still needs to be done by the user.
 - If our patch is still fully installed and unchanged, running **Install English**
   again reports `already installed` (fast path); a future catalog-only upgrade may
   need a restore first. Weekly game updates change files and are re-patched
@@ -109,9 +110,9 @@ pristine game, restore with the reference patcher first.
 ## Catalog provenance gate
 
 The translation catalog in this build is bootstrapped from the reference
-*Honor of Kings Ace English Patcher 1.4.19* catalog, plus 377 curated translations
-(372 from Phase 2 + 5 for game 2.2.1.2 in v0.2.3) and placeholder/display-text
-fixes in Phase 5 (v0.1.1–v0.2.3).
+*Honor of Kings Ace English Patcher 1.4.19* catalog, plus 770 curated translations
+(372 from Phase 2 + 5 for game 2.2.1.2 in v0.2.3 + 393 net new for game 2.3.0.1
+in v0.2.4) and placeholder/display-text fixes in Phase 5 (v0.1.1–v0.2.4).
 **Before any public release**, one of the following is required
 (see `reports/CATALOG_PROVENANCE_DECISION.md`):
 
